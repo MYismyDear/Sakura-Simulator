@@ -1,0 +1,14 @@
+# 构建中间产物（node build.js 会重新生成）
+src/_build/
+
+# 依赖目录
+node_modules/
+tools/node_modules/
+
+# 本地工作区记录
+.workbuddy-ai/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log

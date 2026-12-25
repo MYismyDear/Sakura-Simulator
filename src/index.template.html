@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7c9d6">
+<title data-i18n="doc.title">樱之庭 · SAKURA SIMULATOR</title>
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="樱之庭三维场景" data-i18n-aria="a11y.scene"></canvas>
+<div id="css-vignette"></div>
+
+<!-- 载入 -->
+<div id="loader">
+  <div class="loader-petals" aria-hidden="true">
+    <i style="--x:12%;--d:11s;--s:18px;--dl:-2s"></i><i style="--x:26%;--d:14s;--s:12px;--dl:-8s"></i>
+    <i style="--x:43%;--d:10s;--s:22px;--dl:-4s"></i><i style="--x:61%;--d:16s;--s:14px;--dl:-11s"></i>
+    <i style="--x:76%;--d:12s;--s:20px;--dl:-6s"></i><i style="--x:88%;--d:15s;--s:11px;--dl:-1s"></i>
+  </div>
+  <div class="loader-inner">
+    <div class="loader-crest">
+      <svg viewBox="-40 -40 80 80"><g fill="currentColor"><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(72)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(144)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(216)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(288)"/></g><circle r="4.2" fill="#ffe6a6"/></svg>
+    </div>
+    <h1 class="loader-title" data-i18n="brand.title">樱之庭</h1>
+    <div class="loader-sub">SAKURA&nbsp;&nbsp;SIMULATOR</div>
+    <div class="loader-track"><i id="loadbar"></i></div>
+    <div class="loader-step" id="loadstep">正在展开春日绘卷…</div>
+  </div>
+  <div class="loader-foot" data-i18n="loader.foot">春の庭へ、ようこそ</div>
+</div>
+
+<!-- 主界面 -->
+<div id="ui">
+  <div id="ui-main">
+    <header class="brand">
+      <div class="brand-crest">
+        <svg viewBox="-40 -40 80 80"><g fill="currentColor"><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(72)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(144)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(216)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(288)"/></g><circle r="4.2" fill="#ffe6a6"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1 data-i18n="brand.title">樱之庭</h1>
+        <p>SAKURA SIMULATOR</p>
+      </div>
+      <span class="brand-tag" data-i18n="brand.tag">春の幻想</span>
+    </header>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-book" title="风物图鉴 (K)" aria-label="风物图鉴" data-i18n-title="btn.book.t" data-i18n-aria="btn.book">
+        <svg viewBox="0 0 24 24"><path d="M4.2 5.2c2.8-.9 5.2-.5 7.8 1 2.6-1.5 5-1.9 7.8-1v12.6c-2.8-.9-5.2-.5-7.8 1-2.6-1.5-5-1.9-7.8-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.2v12.6M6.6 9.2c1.4-.3 2.6-.2 3.8.2M6.6 12.2c1.4-.3 2.6-.2 3.8.2M13.6 9.4c1.2-.4 2.4-.5 3.8-.2M13.6 12.4c1.2-.4 2.4-.5 3.8-.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-map" title="小镇地图 (M)" aria-label="小镇地图" data-i18n-title="btn.map.t" data-i18n-aria="btn.map">
+        <svg viewBox="0 0 24 24"><path d="M3.2 6.2l5.6-2 6.4 2.2 5.6-2v13.4l-5.6 2-6.4-2.2-5.6 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.8 4.2v13.4M15.2 6.4V20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11.9" cy="12.2" r="1.5" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-audio" title="环境音 (B)" aria-label="环境音" data-i18n-title="btn.audio.t" data-i18n-aria="btn.audio">
+        <svg viewBox="0 0 24 24" class="ico-sound-on"><path d="M4 9.5v5h3.6l4.6 3.8V5.7L7.6 9.5H4z" fill="currentColor"/><path d="M15.5 8.7a4.6 4.6 0 0 1 0 6.6M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" class="ico-sound-off"><path d="M4 9.5v5h3.6l4.6 3.8V5.7L7.6 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-photo" title="摄影模式 (P)" aria-label="摄影模式" data-i18n-title="btn.photo.t" data-i18n-aria="btn.photo">
+        <svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.5-2.3h7.6l1.5 2.3h3.2v10h-17z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-zen" title="静心观赏 (N)" aria-label="静心观赏" data-i18n-title="btn.zen.t" data-i18n-aria="btn.zen">
+        <svg viewBox="0 0 24 24"><path d="M12 4.5c2.4 2.6 2.4 6 0 8.2-2.4-2.2-2.4-5.6 0-8.2zM5 9.2c3 .3 5.4 2.6 5.9 5.4-3.1-.2-5.5-2.4-5.9-5.4zM19 9.2c-3 .3-5.4 2.6-5.9 5.4 3.1-.2 5.5-2.4 5.9-5.4zM3.5 15.2c3.7-1 7.2.4 8.5 3.4 1.3-3 4.8-4.4 8.5-3.4-2.2 2.5-5.3 3.7-8.5 3.2-3.2.5-6.3-.7-8.5-3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-hide" title="隐藏界面 (H)" aria-label="隐藏界面" data-i18n-title="btn.hide.t" data-i18n-aria="btn.hide">
+        <svg viewBox="0 0 24 24"><path d="M2.8 12s3.4-6 9.2-6 9.2 6 9.2 6-3.4 6-9.2 6-9.2-6-9.2-6z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 19.5l15-15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <label class="lang-pick" id="lang-pick" title="Language" data-i18n-title="lang.label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.6 12h16.8M12 3.4c2.6 2.4 3.9 5.3 3.9 8.6s-1.3 6.2-3.9 8.6c-2.6-2.4-3.9-5.3-3.9-8.6S9.4 5.8 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <select id="lang-select" aria-label="Language" data-i18n-aria="lang.label">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+      </label>
+      <button class="icon-btn" id="btn-help" title="操作指引" aria-label="操作指引" data-i18n-title="btn.help.t" data-i18n-aria="btn.help">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.4 9.6a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1-1.6 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <aside class="hud-card glass" id="hud-card">
+      <div class="hud-row">
+        <span class="hud-ico petal-ico">
+          <svg viewBox="-20 -20 40 40"><path d="M0,-3 C-6,-9 -7,-16 -2,-19 L0,-16.5 L2,-19 C7,-16 6,-9 0,-3Z" fill="currentColor"/><path d="M0,-3 C-6,-9 -7,-16 -2,-19 L0,-16.5 L2,-19 C7,-16 6,-9 0,-3Z" fill="currentColor" transform="rotate(72)"/><path d="M0,-3 C-6,-9 -7,-16 -2,-19 L0,-16.5 L2,-19 C7,-16 6,-9 0,-3Z" fill="currentColor" transform="rotate(144)"/><path d="M0,-3 C-6,-9 -7,-16 -2,-19 L0,-16.5 L2,-19 C7,-16 6,-9 0,-3Z" fill="currentColor" transform="rotate(216)"/><path d="M0,-3 C-6,-9 -7,-16 -2,-19 L0,-16.5 L2,-19 C7,-16 6,-9 0,-3Z" fill="currentColor" transform="rotate(288)"/></svg>
+        </span>
+        <div class="hud-meta"><span class="hud-label" data-i18n="hud.petals">收集花瓣</span><b id="petal-count">0</b></div>
+        <span class="hud-mark" id="petal-rank">花见</span>
+      </div>
+      <div class="hud-row coin-row">
+        <span class="hud-ico coin-ico">銭</span>
+        <div class="hud-meta"><span class="hud-label" data-i18n="hud.coins">樱钱</span><b id="coin-count">0</b></div>
+        <span class="hud-mark coin-mark" data-i18n="hud.coinmark">寺町通宝</span>
+      </div>
+      <div class="hud-divider"></div>
+      <div class="hud-row sigil-row">
+        <div class="hud-meta wide">
+          <div class="sigil-head"><span class="hud-label" data-i18n="hud.sigils">樱之印记</span><span class="sigil-num"><b id="sigil-count">0</b> / 5</span></div>
+          <div class="sigil-dots" id="sigil-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="chapter" id="chapter">
+      <div class="chapter-line"></div>
+      <span class="chapter-kicker" id="chapter-kicker">春 · 午后</span>
+      <h2 id="chapter-title">樱之庭</h2>
+      <p id="chapter-sub">一场可以自由漫步的春日樱花梦</p>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="prompt" class="prompt">
+      <kbd>E</kbd><span id="prompt-text">互动</span><span id="prompt-extra" class="prompt-extra"><kbd>Space</kbd>起身</span>
+    </div>
+
+    <div class="hints glass" id="hints">
+      <span data-i18n="hints.move"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 漫步</span>
+      <span data-i18n="hints.look"><i class="hint-dot"></i>移动鼠标环视</span>
+      <span data-i18n="hints.crouch"><kbd>C</kbd> 蹲</span>
+      <span data-i18n="hints.prone"><kbd>V</kbd> 趴</span>
+      <span data-i18n="hints.interact"><kbd>E</kbd> 互动</span>
+      <span data-i18n="hints.book"><kbd>K</kbd> 风物图鉴</span>
+      <span data-i18n="hints.map"><kbd>M</kbd> 地图</span>
+      <span data-i18n="hints.zen"><kbd>N</kbd> 静心</span>
+    </div>
+
+    <nav class="weather-dock glass" id="weather-dock" aria-label="时间与天气" data-i18n-aria="weatherdock.label"></nav>
+
+    <div class="look-tip glass" id="look-tip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="look-tip-text">点击画面 · 移动鼠标环视</span>
+    </div>
+    <div id="look-reticle" aria-hidden="true"></div>
+
+    <div class="audio-tip" id="audio-tip"><i></i><span data-i18n="audiotip">轻触画面，唤醒风与溪流的声音</span></div>
+  </div>
+
+  <div id="zen-ui">
+    <div class="zen-bar top"></div>
+    <div class="zen-bar bottom"></div>
+    <div class="zen-brand">
+      <svg viewBox="-40 -40 80 80"><g fill="currentColor"><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(72)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(144)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(216)"/><path d="M0,-4 C-7,-14 -9,-27 -2,-33 L0,-29 L2,-33 C9,-27 7,-14 0,-4Z" transform="rotate(288)"/></g></svg>
+      <span data-i18n="brand.title">樱之庭</span><em>SAKURA SIMULATOR</em>
+    </div>
+    <div class="zen-caption" id="zen-caption">
+      <span class="zen-index" id="zen-index">壹</span>
+      <div><h3 id="zen-title">参道花影</h3><p id="zen-sub">风过樱枝，落英如雪</p></div>
+    </div>
+    <div class="zen-return" id="zen-return" data-i18n="zen.return">按任意键 · 回到庭院</div>
+  </div>
+
+  <div id="photo-ui">
+    <div class="photo-top">
+      <span class="photo-brand" data-i18n="photo.brand">摄影模式</span><span class="photo-slash">/</span><span id="photo-filter-name">原画 · Natural</span>
+    </div>
+    <div class="photo-ret" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="photo-bottom glass" id="photo-bottom">
+      <button id="photo-prev" class="photo-chip" data-i18n="photo.prev">‹ 滤镜</button>
+      <button id="photo-shoot" class="shoot"><span class="shoot-ring"></span><span data-i18n="photo.shoot">保存照片</span></button>
+      <button id="photo-next" class="photo-chip" data-i18n="photo.next">滤镜 ›</button>
+      <span class="photo-sep"></span>
+      <button id="photo-exit" class="photo-chip" data-i18n="photo.exit">退出</button>
+    </div>
+    <div class="photo-help" id="photo-help" data-i18n="photo.help">拖动环视 · WASD 移动 · Q / E 升降 · 滚轮变焦 · Z / X 切换滤镜 · Enter 拍摄 · H 隐藏界面</div>
+    <div class="photo-dots" id="photo-dots"></div>
+    <div class="photo-saved" id="photo-saved">已保存</div>
+  </div>
+  <div id="sleep-fade" aria-hidden="true"><div id="sleep-text"></div></div>
+  <div id="flash"></div>
+
+  <div id="touch-ui">
+    <div id="joystick"><div id="joystick-knob"></div></div>
+    <button id="touch-interact" class="touch-btn"><span data-i18n="touch.interact">互动</span></button>
+  </div>
+
+  <div id="help-panel" class="glass">
+    <button class="help-close" id="help-close" aria-label="关闭" data-i18n-aria="help.close">×</button>
+    <span class="help-kicker">HOW TO WANDER</span>
+    <h3 data-i18n="help.title">庭院漫游指南</h3>
+    <div class="help-grid">
+      <div><b data-i18n="help.move.t">漫步</b><span data-i18n="help.move"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 · 按住 <kbd>Shift</kbd> 小跑</span></div>
+      <div><b data-i18n="help.stance.t">蹲 / 趴</b><span data-i18n="help.stance"><kbd>C</kbd> 蹲下潜行、<kbd>V</kbd> 匍匐趴下，再按一次起身（蹲着按 <kbd>V</kbd> 趴下，趴着按 <kbd>C</kbd> 蹲下）。蹲、趴时依然可以移动，只是脚步更慢、不能奔跑，趴下时视点贴近地面，适合贴着草丛与檐下看风景</span></div>
+      <div><b data-i18n="help.look.t">环视</b><span data-i18n="help.look">点击空白处后移动鼠标即可环视（<kbd>Esc</kbd> 释放光标）· 也可按住拖动 · 滚轮变焦</span></div>
+      <div><b data-i18n="help.lang.t">语言 / Language</b><span data-i18n="help.lang">右上角的地球按钮可随时切换 <b>English</b>（默认）/ <b>日本語</b> / <b>繁體中文</b> / <b>简体中文</b>，界面文字立即生效，选择会保存在本机浏览器里</span></div>
+      <div><b data-i18n="help.coins.t">樱钱与风物图鉴</b><span data-i18n="help.coins">左上角的<kbd>樱钱</kbd>（寺町通宝）是村里的通货：拾花瓣、参拜古寺与稻荷小社、在社务所拝领<kbd>御朱印</kbd>（每日一次）、抽おみくじ（即时签文）、在溪畔钓台垂钓、完成摄影委托都能赚到。按 <kbd>K</kbd> 或点顶栏的书本按钮翻开<kbd>风物图鉴</kbd>：御朱印、鱼、名物、面具、摄影委托五册，收下的每一份风物都会记在里面。进度会自动保存在本机浏览器里</span></div>
+      <div><b data-i18n="help.fish.t">溪畔垂钓（场景内鱼竿）</b><span data-i18n="help.fish">朱桥北岸上游的<kbd>溪畔钓台</kbd>：走上木台按 <kbd>E</kbd> 拿起鱼竿，镜头里就能看到手里的竹竿、鱼线与红白浮子——再按 <kbd>E</kbd> 或 <kbd>空格</kbd> 朝水面抛竿。浮子轻轻点动时先别急，等它<kbd>猛地沉下去</kbd>的一瞬间再按一次 <kbd>E</kbd> / <kbd>空格</kbd> 提竿：鱼会直接挂在钩上甩出水面（种类与尺寸一目了然），当场换成樱钱，鱼种同时记入<kbd>风物图鉴</kbd>；按 <kbd>Esc</kbd> 或离开钓台即收竿。本作没有任何弹层小游戏，一切都发生在眼前的场景里</span></div>
+      <div><b data-i18n="help.teramachi.t">寺町新景（围绕古寺）</b><span data-i18n="help.teramachi">古寺 · 樱云殿四周新建了一圈寺町：西侧<kbd>手水舍</kbd>（净手）、<kbd>社务所</kbd>（拝领御朱印）、<kbd>千本鸟居</kbd>与<kbd>稻荷小社</kbd>（参拜可得当日加护）；东侧<kbd>绘马挂所</kbd>（写一块绘马）、<kbd>おみくじ</kbd>、<kbd>邮便局</kbd>（红邮筒投递明信片）；北面高台是<kbd>见晴台</kbd>（带栏杆可走入凭栏，正对面的山腰上就是<kbd>樱丘站</kbd>）与野点茶席；西面山脚是<kbd>花屋 花霞</kbd>、<kbd>花霞温室</kbd>与菜园，可买花束；溪畔有<kbd>舟小屋</kbd>（后门朝岸一侧敞开，可以穿屋走到栈桥）与栈桥，按 <kbd>E</kbd> 可以<kbd>乘小舟</kbd>泛舟：双头小船用 <kbd>W</kbd>/<kbd>S</kbd> 前后划行、不必掉头，移动鼠标可自由环顾两岸，随时按 <kbd>E</kbd> / <kbd>Esc</kbd> 就近靠岸下船，小舟会泊在下船处等你再乘）；町街南端是<kbd>水车小屋</kbd>，<kbd>樱丘站</kbd>就在见晴台正对面的北侧山腰（站前广场立着站牌与石灯，沿踏石小径即到）：有候车室、带顶棚的站台与铁轨，慢车沿<kbd>樱丘环线</kbd>（绕村一周的闭合铁路，全程水平、贴着山腰）定时进站停靠，可以上车参观、也能在站台或驾驶台控制它何时发车（详见下方「樱丘站慢车」）；<kbd>花隐舍</kbd>（寺町东北）是你的自宅，门口可以<kbd>布置</kbd>添置座布団、松盆栽、行灯与玻璃风铃</span></div>
+      <div><b data-i18n="help.train.t">樱丘站慢车（可上车参观 · 可控制发车）</b><span data-i18n="help.train"><kbd>樱丘站</kbd>在见晴台正对面：慢车走的是绕村一周的<kbd>樱丘环线</kbd>：从站台向东驶出，绕过东丘、南野、西林再回到樱丘站，每隔一阵进站一次，停稳后站台一侧的车门会向两边滑开。走到车门旁按 <kbd>E</kbd> <kbd>上车</kbd>：两节车厢里都有红绒长椅、木地板、吊环、行李与暖黄的灯，可以自由走动参观，走到最前面的<kbd>驾驶台</kbd>能看到主控手柄、速度表、制动表与发车指示灯。站台西侧的<kbd>发车信号所</kbd>挂着铜钟与「待避」木牌：摇响<kbd>发车钟</kbd>——车还没来时是叫它提前进站，车停着时是发出<kbd>发车信号</kbd>（车门先合上，约 3 秒后出站）；挂上<kbd>待避牌</kbd>，信号灯转为红色，慢车就会一直等在站台，直到你敲钟、扳动手柄或摘下木牌。在车上也可以扳动驾驶台的<kbd>主控手柄</kbd>直接发车，坐稳后列车会载着你绕樱花村一周（车窗外的樱林、溪谷、南野与远山缓缓后退）；行驶途中不能下车，等它绕回樱丘站停稳、车门重新打开，再回到车门旁按 <kbd>E</kbd> <kbd>下车</kbd>。坐在长椅上按 <kbd>E</kbd> 起身，站在车门边按 <kbd>E</kbd> 下车</span></div>
+      <div><b data-i18n="help.weather.t">天气与季节</b><span data-i18n="help.weather">底部时间胶囊右侧多了两个按钮：<kbd>天气</kbd>在晴 / 雨 / 雪之间切换（雨丝、细雪与压暗的天光会实时变化）；<kbd>季节</kbd>在春 / 夏 / 秋 / 冬之间切换——夏日在溪畔搭起<kbd>川床</kbd>、南町新街立起<kbd>盆踊橹</kbd>与七夕竹饰，冬日参道两侧亮起一盏盏<kbd>雪灯笼</kbd></span></div>
+      <div><b data-i18n="help.interact.t">互动</b><span data-i18n="help.interact"><kbd>E</kbd> 或直接点击场景中的风铃、长椅、纸伞、屋舍开关与窗帘、印记</span></div>
+      <div><b data-i18n="help.houses.t">屋舍</b><span data-i18n="help.houses">南町新街有五栋可推门入内的屋舍：茶房 花筏、和菓子 白露、春灯堂 书房、桜宿 别馆、茶室 花水木。走近时拉门自动滑开；屋里有<kbd>开关</kbd>可点灯、<kbd>窗帘</kbd>可拉合，沙发 / 圆凳 / 书椅 / 座椅子都能坐下小憩。箪笥与书桌的<kbd>抽屉</kbd>能拉开，茶房 花筏的<kbd>留声机</kbd>、茶室 花水木的<kbd>三味线</kbd>能奏乐，矮桌上的<kbd>茶具</kbd>可以斟茶，桜宿 别馆的<kbd>被炉</kbd>也能钻进去暖一会儿</span></div>
+      <div><b data-i18n="help.onsen.t">花霞 温泉</b><span data-i18n="help.onsen">从参道中段（朱桥南边不远）向西拐进石板铺就的<kbd>汤之小道</kbd>——路口立着「花霞 温泉」路牌，沿途石灯引路，一直通到温泉馆门前。村西外缘的<kbd>花霞 温泉</kbd>（暖帘写着「ゆ」）可以推门入内：玄关左侧<kbd>受付</kbd>领一块桧木手牌，右手边<kbd>脱衣笼</kbd>可拉开；往里是<kbd>被炉</kbd>、休息区木椅与<kbd>牛奶柜</kbd>。穿过休息区从后门走到后院——石阶右手边是<kbd>足汤</kbd>，沿着踏石往前，竹篱围着的便是整片下沉进地里的<kbd>露天风吕</kbd>：池子宽大、池沿与地面齐平，池边能同时坐下好几个人，大家都只坐在池沿的大石上、把脚探进汤里泡脚（不会整个人下池），各坐一处不会重叠；按 <kbd>E</kbd> 坐一坐，<kbd>空格</kbd> 起身；也可以直接跨过池沿<kbd>走进池里</kbd>自由走动，汤水没过小腿，随时能再踏上池沿出来。想泡室内的，出门沿街往南走几步，普通町屋<kbd>夕凪 汤屋</kbd>里有一方桧木<kbd>内汤</kbd>与洗い场，同样能坐在池沿泡脚，也能走进池里；泡完再喝一瓶冰牛奶，最是惬意。屋顶的换气楼会袅袅冒出汤气</span></div>
+      <div><b data-i18n="help.rest.t">小憩</b><span data-i18n="help.rest">木椅有两个座位，野餐垫有四张坐垫，屋舍里的沙发与坐具同样可坐；<kbd>E</kbd> 入座、<kbd>空格</kbd> 起身。温泉池沿的座位只坐在池沿石上泡脚。桜宿 别馆与民居小屋的双人床、单人床都能躺下，躺下后按 <kbd>R</kbd> 一觉睡到清晨</span></div>
+      <div><b data-i18n="help.map.t">地图</b><span data-i18n="help.map"><kbd>M</kbd> 展开樱花村舆图：参道、朱桥、茶屋、古寺、町街、南町新街与每一栋屋舍（金边为可进入）都与实景一一对应</span></div>
+      <div><b data-i18n="help.village.t">樱花村</b><span data-i18n="help.village">整座世界只有这一座小村：南口立着「樱花村」路牌，沿参道过朱桥便是茶屋、鸟居与古寺；参道向南穿过町街与南町新街，直抵「樱花村」南门与村界木栅</span></div>
+      <div><b data-i18n="help.photo.t">摄影</b><span data-i18n="help.photo"><kbd>P</kbd> 进入自由镜头 · <kbd>Z</kbd><kbd>X</kbd> 切换滤镜 · <kbd>Enter</kbd> 保存</span></div>
+      <div><b data-i18n="help.zen.t">静心</b><span data-i18n="help.zen"><kbd>N</kbd> 或静置片刻，镜头将化作一场循环放映的动画短片：参道花影、朱桥流溪、茶屋风铃、古寺钟声与星夜远眺五幕轮转</span></div>
+      <div><b data-i18n="help.daynight.t">昼夜</b><span data-i18n="help.daynight">晨昏随设备时间流转：5–9 点清晨、9–16:30 白昼、16:30 黄昏、18:30 入夜、20 点起为夜晚；底部时间胶囊显示当前时刻</span></div>
+      <div><b data-i18n="help.festival.t">夜祭屋台与朝市</b><span data-i18n="help.festival">南町新街与町街的屋台跟着真实时间开摊：<b>18:00–22:00</b> 亮起四间夜祭屋台——月见团子、炭火烤串、捞金鱼、百面屋（面具）；<b>6:00–9:00</b> 换成朝市摊——朝市花枝、朝市团子（南町新街）与朝市时蔬（町街）；其余时间收摊，只剩木棚架。开摊时走近柜台按 <kbd>E</kbd> 可以买一份，灯笼、暖帘、幟、横街提灯串与彩旗一起亮起，篠笛与太鼓的祭典囃子也会在街口响起。每晚 <b>20:00</b> 南町新街南侧的夜空会放一场烟花，周五、周六、周日与 4/6、7/19、8/17 三个祭典日则是更盛大的烟花大会——站在街上抬头往南看就好</span></div>
+      <div><b data-i18n="help.atmo.t">氛围</b><span data-i18n="help.atmo"><kbd>1</kbd> – <kbd>6</kbd> 临时切换晴朗午后、黄昏、蓝调、星夜、樱吹雪与初光清晨（进入下一时段或点击时间胶囊即恢复实时昼夜）</span></div>
+      <div><b data-i18n="help.sound.t">声音</b><span data-i18n="help.sound"><kbd>B</kbd> 开关由风、溪流、鸟鸣与风铃编织的环境声</span></div>
+      <div><b data-i18n="help.hide.t">隐藏</b><span data-i18n="help.hide"><kbd>H</kbd> 收起所有界面，独享整座庭院</span></div>
+    </div>
+    <p class="help-note" data-i18n="help.note">小提示：每晚 20:00 南町新街南侧的夜空会放一场烟花，周五、周六、周日与 4/6、7/19、8/17 三个祭典日更盛大；入夜后记得抬头往南看。</p>
+  </div>
+
+  <!-- 风物图鉴（K 键）：御朱印 / 鱼 / 名物 / 面具 / 摄影委托 -->
+  <div id="book-backdrop" class="book-backdrop" aria-hidden="true"></div>
+  <div id="book-panel" class="book-panel glass" role="dialog" aria-modal="true" aria-labelledby="book-title" aria-hidden="true">
+    <button class="book-close" id="book-close" type="button" aria-label="关闭" data-i18n-aria="help.close">×</button>
+    <div class="book-head">
+      <div>
+        <span class="book-kicker" data-i18n="book.kicker">COMPENDIUM · 风物帐</span>
+        <h3 id="book-title" data-i18n="book.title">樱之庭 · 风物图鉴</h3>
+      </div>
+      <p class="book-stats" id="book-stats"></p>
+    </div>
+    <div class="book-tabs" id="book-tabs" role="tablist"></div>
+    <div class="book-body" id="book-body"></div>
+    <div class="book-foot">
+      <span data-i18n="book.foot">收集御朱印、鱼、名物、面具，完成摄影委托——每一份风物都会记在这里。</span>
+      <button class="book-exit-btn book-exit" id="book-close2" type="button"><span data-i18n="book.close">合上图鉴</span><kbd>Esc</kbd></button>
+    </div>
+  </div>
+
+  <!-- 花隐舍布置（自宅门前 E 键）：添置家具 -->
+  <div id="furnish-backdrop" class="furnish-backdrop" aria-hidden="true"></div>
+  <div id="furnish-panel" class="furnish-panel glass" role="dialog" aria-modal="true" aria-labelledby="furnish-title" aria-hidden="true">
+    <button class="book-close" id="furnish-close" type="button" aria-label="关闭" data-i18n-aria="help.close">×</button>
+    <span class="book-kicker" data-i18n="furnish.kicker">MY HOME · 花隐舍</span>
+    <h3 id="furnish-title" data-i18n="furnish.title">添置与布置</h3>
+    <p class="furnish-sub"><span data-i18n="furnish.sub">用樱钱为花隐舍添一件家具；已拥有的可以随时<em>摆出</em>或<em>收起</em>。</span><span class="furnish-coins" id="furnish-coins">樱钱 0</span></p>
+    <div class="furnish-list" id="furnish-list"></div>
+  </div>
+
+  <!-- 小镇舆图（M 键）：建筑与传送塔状态直接取自场景登记数据，与实景一致 -->
+  <div id="map-backdrop" class="map-backdrop" aria-hidden="true"></div>
+  <div id="map-panel" class="map-panel glass" role="dialog" aria-modal="true" aria-labelledby="map-title" aria-hidden="true">
+    <button class="map-close" id="map-close" type="button" aria-label="关闭" data-i18n-aria="help.close">×</button>
+    <div class="map-scroll">
+      <canvas id="map-canvas" width="896" height="856" aria-label="樱花村舆图" data-i18n-aria="a11y.map"></canvas>
+    </div>
+    <aside class="map-side">
+      <span class="map-kicker" data-i18n="map.kicker">MAP · 舆图</span>
+      <h3 id="map-title" data-i18n="map.title">樱之庭 · 小镇地图</h3>
+      <p class="map-where" id="map-where">当前位置 · 樱花村</p>
+      <div class="map-towns" id="map-towns"></div>
+      <div class="map-legend">
+        <span data-i18n="map.lg.house"><i class="lg lg-house"></i>街屋</span>
+        <span data-i18n="map.lg.enter"><i class="lg lg-enter"></i>可进入屋舍</span>
+        <span data-i18n="map.lg.gate"><i class="lg lg-gate"></i>南门</span>
+        <span data-i18n="map.lg.temple"><i class="lg lg-temple"></i>寺社</span>
+        <span data-i18n="map.lg.torii"><i class="lg lg-torii"></i>鸟居</span>
+        <span data-i18n="map.lg.pagoda"><i class="lg lg-pagoda"></i>五重塔</span>
+        <span data-i18n="map.lg.tea"><i class="lg lg-tea"></i>茶屋</span>
+        <span data-i18n="map.lg.shrine"><i class="lg lg-shrine"></i>寺町</span>
+        <span data-i18n="map.lg.station"><i class="lg lg-station"></i>站舍</span>
+        <span data-i18n="map.lg.player"><i class="lg lg-player"></i>你的位置</span>
+      </div>
+      <p class="map-tip" data-i18n="map.tip"><kbd>M</kbd> 或 <kbd>Esc</kbd> 收起地图 · 建筑与实景同源绘制</p>
+    </aside>
+  </div>
+
+  <div id="hidden-hint" data-i18n="hidden.hint">按 <kbd>H</kbd> 恢复界面</div>
+  <div id="hover-tip"></div>
+</div>
+
+<div id="fatal"><div><h2 data-i18n="fatal.title">未能唤醒这片春日</h2><p id="fatal-msg">当前浏览器不支持 WebGL，请使用较新的 Chrome、Edge 或 Safari 打开。</p></div></div>
+
+<script>
+/*__VENDOR__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
