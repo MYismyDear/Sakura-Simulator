@@ -6,6 +6,18 @@ A single-file, offline 3D walking sim set in a small spring village that never l
 
 Everything runs in one HTML file — no install, no server, no network required.
 
+---
+<img width="1872" height="1002" alt="image" src="https://github.com/user-attachments/assets/6bf170ea-97ad-471e-8786-6cd3cc7ab8a9" />
+
+<img width="1885" height="1007" alt="image" src="https://github.com/user-attachments/assets/5b9cc532-2c51-41c2-9e8b-7bae72cebbf4" />
+
+<img width="1885" height="1011" alt="image" src="https://github.com/user-attachments/assets/14e1b477-3fe2-42f7-b04b-569de9e84b4a" />
+
+<img width="1885" height="1011" alt="image" src="https://github.com/user-attachments/assets/072a25cc-8687-4d58-9fd6-2db419a95a8c" />
+
+<img width="1880" height="1021" alt="image" src="https://github.com/user-attachments/assets/7323aa67-5ded-493a-bfaa-0ca88a2a100e" />
+---
+
 ## Play
 
 1. Download or clone this repository.
@@ -105,3 +117,13 @@ This reads `src/index.template.html`, `src/style.css`, `vendor/*` and every file
 - [Three.js](https://threejs.org/) r128 (MIT) and its bundled post-processing shaders and loaders.
 - OpenCC (Apache-2.0) was used to generate the Traditional Chinese translations.
 - All models, textures, signs, music and sound in the village are generated procedurally in code.
+
+---
+<img width="1886" height="1020" alt="image" src="https://github.com/user-attachments/assets/5b3ac7c4-4632-4726-aa32-c6b010034ace" />
+
+<img width="1887" height="1015" alt="image" src="https://github.com/user-attachments/assets/ca7ca80a-21c8-4535-bc48-875a6492bdcb" />
+
+<img width="1887" height="1011" alt="image" src="https://github.com/user-attachments/assets/517537c1-ac2d-4fbc-8a27-a4b1c64c0ea9" />
+
+<img width="1883" height="1007" alt="image" src="https://github.com/user-attachments/assets/80e22b8a-f18e-4a44-9feb-bb26d284d9e7" />
+---
