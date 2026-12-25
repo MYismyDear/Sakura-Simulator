@@ -127,3 +127,13 @@ This reads `src/index.template.html`, `src/style.css`, `vendor/*` and every file
 
 <img width="1883" height="1007" alt="image" src="https://github.com/user-attachments/assets/80e22b8a-f18e-4a44-9feb-bb26d284d9e7" />
 ---
+
+---
+
+## License
+
+This repository is provided for learning, reference, and non-commercial use only, under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](LICENSE).
+
+You are free to read, study, and adapt the code for non-commercial purposes with attribution. **Commercial use is not permitted** without prior written permission from the author.
+
+See the [LICENSE](LICENSE) file for the full terms.
